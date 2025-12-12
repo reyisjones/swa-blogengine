@@ -18,11 +18,11 @@ A complete, secure, modular, and high-performance blog engine plugin for Azure S
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                     Azure Static Web Apps                    │
+│                     Azure Static Web Apps                   │
 ├─────────────────────────┬───────────────────────────────────┤
 │   Static Content (CDN)  │    Azure Functions (API)          │
-│                         │                                     │
-│  • Astro Pages          │  • /api/search - Search endpoint   │
+│                         │                                   │
+│  • Astro Pages          │  • /api/search - Search endpoint  │
 │  • Blog Posts (MD)      │  • /api/feed - RSS/Atom feeds     │
 │  • Themes & Assets      │  • /api/moderate - Content filter │
 │  • Client Search Index  │  • /api/admin - Statistics        │
