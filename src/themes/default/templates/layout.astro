@@ -1,0 +1,160 @@
+---
+import type { BlogPost } from '@blog-engine/types';
+
+interface Props {
+  title: string;
+  description?: string;
+  post?: BlogPost;
+}
+
+const { title, description, post } = Astro.props;
+const { site } = Astro;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content={post ? 'article' : 'website'} />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/themes/default/styles/main.css" />
+    
+    <!-- Sitemap -->
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav">
+          <a href="/" class="logo">Azure SWA Blog</a>
+          <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/categories">Categories</a></li>
+            <li><a href="/tags">Tags</a></li>
+            <li><a href="/about">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; {new Date().getFullYear()} Azure Static Web Apps Blog Engine. MIT License.</p>
+        <p>Built with <a href="https://astro.build">Astro</a> and hosted on <a href="https://azure.microsoft.com/services/app-service/static/">Azure Static Web Apps</a>.</p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/themes/default/scripts/main.js"></script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --color-primary: #0078d4;
+    --color-secondary: #50e6ff;
+    --color-background: #ffffff;
+    --color-text: #1f1f1f;
+    --color-accent: #faa21b;
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --max-width: 1200px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-background);
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .site-header {
+    background: var(--color-primary);
+    color: white;
+    padding: 1rem 0;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover {
+    opacity: 0.8;
+  }
+
+  .main-content {
+    min-height: 70vh;
+    padding: 3rem 0;
+  }
+
+  .site-footer {
+    background: #f5f5f5;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  .site-footer p {
+    margin: 0.5rem 0;
+  }
+
+  .site-footer a {
+    color: var(--color-primary);
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+import Layout from './layout.astro';
+import type { BlogPost } from '@blog-engine/types';
+
+interface Props {
+  posts: BlogPost[];
+  title?: string;
+  description?: string;
+}
+
+const { posts, title = 'Blog Posts', description = 'Browse all blog posts' } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div class="post-list">
+    <h1 class="list-title">{title}</h1>
+    
+    {posts.length === 0 ? (
+      <p class="no-posts">No posts found.</p>
+    ) : (
+      <div class="posts-grid">
+        {posts.map((post: BlogPost) => (
+          <article class="post-card">
+            {post.coverImage && (
+              <img src={post.coverImage} alt={post.title} class="card-image" />
+            )}
+            <div class="card-content">
+              <h2 class="card-title">
+                <a href={`/blog/${post.slug}`}>{post.title}</a>
+              </h2>
+              <div class="card-meta">
+                <span>{post.author}</span>
+                <span>{post.date.toLocaleDateString()}</span>
+                <span>{post.readingTime} min read</span>
+              </div>
+              <p class="card-excerpt">{post.excerpt}</p>
+              {post.tags.length > 0 && (
+                <div class="card-tags">
+                  {post.tags.slice(0, 3).map((tag: string) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              )}
+              <a href={`/blog/${post.slug}`} class="read-more">Read More →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</Layout>
+
+<style>
+  .list-title {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: var(--color-text);
+  }
+
+  .no-posts {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    padding: 4rem 0;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .post-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .card-content {
+    padding: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .card-title a:hover {
+    color: var(--color-primary);
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+
+  .card-excerpt {
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    background: #f0f0f0;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  .read-more {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .read-more:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+{
+  "name": "default",
+  "version": "1.0.0",
+  "colors": {
+    "primary": "#0078d4",
+    "secondary": "#50e6ff",
+    "background": "#ffffff",
+    "text": "#1f1f1f",
+    "accent": "#faa21b"
+  },
+  "typography": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "headingFamily": "'Segoe UI', system-ui, sans-serif",
+    "baseFontSize": "16px",
+    "lineHeight": "1.6"
+  },
+  "layout": {
+    "maxWidth": "1200px",
+    "sidebar": true,
+    "columns": 3
+  },
+  "features": {
+    "darkMode": true,
+    "animations": true,
+    "readingProgress": true
+  }
+}
